@@ -15,9 +15,19 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Enforce the gate: one non-blank line of at most 160 characters."""
+    if not 1 <= len(line) <= 160:
+        raise ValueError(f"line is {len(line)} characters, limit is 160")
+    if "\n" in line or not line.strip():
+        raise ValueError("entry must be exactly one non-blank line")
+    if line.startswith(('"', "'")) and line.endswith(('"', "'")):
+        raise ValueError("entry must not be wrapped in quotation marks")
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, len(LINE)
-    assert "\n" not in LINE
+    validate(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(LINE)
